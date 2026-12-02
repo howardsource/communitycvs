@@ -93,6 +93,23 @@
             ]
         },
         {
+            "key": "field_6b100086c0b0b",
+            "label": "Contact Link (optional)",
+            "name": "contact_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        },
+        {
             "key": "field_69bbb880b1c4f",
             "label": "Main Menu",
             "name": "",
@@ -763,7 +780,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "allow_ai_access": false,
+    "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795174287
+    "modified": 1796210844
 }

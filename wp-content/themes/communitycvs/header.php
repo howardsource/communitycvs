@@ -16,6 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php
+// When a Contact Link is set in the Nav Menus options the Contact items link
+// straight to it instead of opening the contact modal.
+$contactLink = get_field( 'contact_link', 'options' );
+$contactLinkUrl = ! empty( $contactLink['url'] ) ? $contactLink['url'] : '';
+$contactLinkTarget = ! empty( $contactLink['target'] ) ? $contactLink['target'] : '';
+$contactLinkAttr = $contactLinkTarget ? ' target="' . esc_attr( $contactLinkTarget ) . '" rel="noopener"' : '';
+?>
 <header class="site-header outer">
     <div class="inner">
         <h1><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></h1>
@@ -29,10 +37,11 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <?php foreach($quickLinks as $link) : ?>
 					<?php
 					$linkTitle = isset($link['title']) ? trim((string) $link['title']) : '';
-					$isContactModalLink = strtolower($linkTitle) === 'contact us';
+					$isContactLink = strtolower($linkTitle) === 'contact us';
+					$useContactModal = $isContactLink && $contactLinkUrl === '';
 					?>
                     <li>
-						<?php if ($isContactModalLink) : ?>
+						<?php if ($useContactModal) : ?>
 						<a
 							href="#"
 							class="js-contact-modal-open"
@@ -40,6 +49,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 							aria-haspopup="dialog"
 							aria-controls="contact-modal"
 						><?php echo esc_html($linkTitle); ?></a>
+						<?php elseif ($isContactLink) : ?>
+						<a href="<?php echo esc_url($contactLinkUrl); ?>"<?php echo $contactLinkAttr; ?>><?php echo esc_html($linkTitle); ?></a>
 						<?php else : ?>
 						<a href="<?php echo esc_url($link['link']); ?>"><?php echo esc_html($linkTitle); ?></a>
 						<?php endif; ?>
@@ -53,6 +64,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<li class="social-linkedin"><a href="https://www.linkedin.com/company/blackburn-with-darwen-cvs/" aria-label="LinkedIn">LI</a></li>
                 </ul>
                 <div class="contact-button">
+					<?php if ($contactLinkUrl) : ?>
+					<a href="<?php echo esc_url($contactLinkUrl); ?>"<?php echo $contactLinkAttr; ?>>Contact Us</a>
+					<?php else : ?>
 					<a
 						href="#"
 						class="js-contact-modal-open"
@@ -60,6 +74,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						aria-haspopup="dialog"
 						aria-controls="contact-modal"
 					>Contact Us</a>
+					<?php endif; ?>
 				</div>
                 <button
                     type="button"
