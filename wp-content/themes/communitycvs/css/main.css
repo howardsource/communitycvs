@@ -847,7 +847,7 @@ a.download-button:hover {
   .site-header .nav-bottom .main-menu > li.has-megamenu > .sub-menu.megamenu,
   .site-header .nav-bottom .main-menu > li.has-minimal-menu > .sub-menu.minimal-menu {
     position: static;
-    display: block;
+    display: none !important;
     width: 100% !important;
     max-width: none;
     left: auto !important;
@@ -858,12 +858,122 @@ a.download-button:hover {
     grid-template-columns: 1fr;
     gap: 12px;
   }
+  .site-header .nav-bottom .main-menu > li.has-megamenu.is-open > .sub-menu.megamenu,
+  .site-header .nav-bottom .main-menu > li.has-minimal-menu.is-open > .sub-menu.minimal-menu {
+    display: grid !important;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column {
+    --submenu-accent: #B0C4CE;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.orange-yellow {
+    --submenu-accent: #F9B233;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.teal-blue {
+    --submenu-accent: #17709A;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.olive-green {
+    --submenu-accent: #838132;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.dark-blue {
+    --submenu-accent: #29317B;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.teal-green {
+    --submenu-accent: #10726B;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.purple {
+    --submenu-accent: #972685;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.lime-green {
+    --submenu-accent: #91BC3D;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.dark-grey {
+    --submenu-accent: #5C737E;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.blue-grey {
+    --submenu-accent: #859DAA;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.light-blue {
+    --submenu-accent: #F0F5F7;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column.mid-grey {
+    --submenu-accent: #708D9B;
+  }
+  .site-header .nav-bottom .main-menu .submenu-column {
+    border-top: 6px solid var(--submenu-accent);
+    padding-top: 12px;
+  }
   .site-header .nav-bottom .main-menu .submenu-column-image,
   .site-header .nav-bottom .main-menu .submenu-column-accent-band {
     display: none;
   }
   .site-header .nav-bottom .main-menu .submenu-column-title {
     margin-bottom: 0;
+  }
+  .site-header.menu-open {
+    position: fixed;
+    inset: 0;
+    height: auto;
+    overflow-y: auto;
+    background: #fff;
+    z-index: 2000;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-content: start;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px 40px 24px;
+  }
+  .site-header.menu-open .inner,
+  .site-header.menu-open .site-nav,
+  .site-header.menu-open .nav-top {
+    display: contents;
+  }
+  .site-header.menu-open h1 {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    align-self: center;
+  }
+  .site-header.menu-open h1 a {
+    background-position: left center;
+  }
+  .site-header.menu-open .nav-top .contact-button {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .site-header.menu-open .nav-top .nav-menu-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .site-header.menu-open .nav-top .quick-links,
+  .site-header.menu-open .nav-top .social-links {
+    display: flex;
+  }
+  .site-header.menu-open .nav-top .quick-links {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    flex-wrap: wrap;
+  }
+  .site-header.menu-open .nav-top .social-links {
+    grid-column: 2/4;
+    grid-row: 2;
+    justify-self: end;
+    margin-left: 0;
+  }
+  .site-header.menu-open .nav-bottom {
+    grid-column: 1/4;
+    grid-row: 3;
+    position: static;
+    display: block;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
   }
   .site-header.menu-open .nav-top .nav-menu-toggle .nav-menu-toggle-line {
     opacity: 0;
@@ -875,9 +985,6 @@ a.download-button:hover {
   .site-header.menu-open .nav-top .nav-menu-toggle::after {
     top: 7px;
     transform: translateX(-50%) rotate(-45deg);
-  }
-  .site-header.menu-open .nav-bottom {
-    display: block;
   }
 }
 @media (max-width: 440px) {
@@ -909,6 +1016,10 @@ a.download-button:hover {
 }
 
 body.contact-modal-open {
+  overflow: hidden;
+}
+
+body.mobile-menu-open {
   overflow: hidden;
 }
 

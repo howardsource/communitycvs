@@ -98,8 +98,10 @@ $contactLinkAttr = $contactLinkTarget ? ' target="' . esc_attr( $contactLinkTarg
                 <ul class="main-menu <?=  $menuType ?>" id="main-menu-root">
                                         
 					<?php if ($mainMenu) : ?>
+                    <?php $submenuIndex = 0; ?>
                     <?php foreach($mainMenu as $link) : ?>
                                         <?php
+                                        $submenuIndex++;
                                         $submenuColumns = isset($link['submenu_columns']) ? $link['submenu_columns'] : array();
                                         $submenuColumnCount = $submenuColumns ? count($submenuColumns) : 0;
                                         $menuItemClasses = array();
@@ -111,9 +113,9 @@ $contactLinkAttr = $contactLinkTarget ? ' target="' . esc_attr( $contactLinkTarg
                                         }
                                         ?>
                                         <li class="<?php echo esc_attr( implode( ' ', $menuItemClasses ) ); ?>">
-                        <a href="<?php echo esc_url( $link['link'] ); ?>"><?php echo esc_html($link['title']); ?></a>
+                        <a href="<?php echo esc_url( $link['link'] ); ?>"<?php if ($submenuColumns) : ?> aria-expanded="false" aria-controls="submenu-<?php echo (int) $submenuIndex; ?>"<?php endif; ?>><?php echo esc_html($link['title']); ?></a>
 						<?php if ($submenuColumns) : ?>
-                        <ul class="sub-menu <?php echo esc_attr( $isMinimalMenu ? 'minimal-menu' : 'megamenu' ); ?>" style="--megamenu-columns: <?php echo (int) $submenuColumnCount; ?>;">
+                        <ul class="sub-menu <?php echo esc_attr( $isMinimalMenu ? 'minimal-menu' : 'megamenu' ); ?>" id="submenu-<?php echo (int) $submenuIndex; ?>" style="--megamenu-columns: <?php echo (int) $submenuColumnCount; ?>;">
 							<?php foreach($submenuColumns as $column) : ?>
 							<?php
 							$columnAccentClass = '';
@@ -121,7 +123,7 @@ $contactLinkAttr = $contactLinkTarget ? ' target="' . esc_attr( $contactLinkTarg
 								$columnAccentClass = ' ' . sanitize_html_class($column['column_accent']);
 							}
 							?>
-                                                        <li class="submenu-column<?php echo $isMinimalMenu ? ' submenu-column-minimal' : ''; ?>">
+                                                        <li class="submenu-column<?php echo esc_attr($columnAccentClass); ?><?php echo $isMinimalMenu ? ' submenu-column-minimal' : ''; ?>">
                                                                 <?php if (!$isMinimalMenu && !empty($column['column_image'])) : ?>
 								<div class="submenu-column-image<?php echo esc_attr($columnAccentClass); ?>" style="background-image: url(<?php echo esc_url($column['column_image']['sizes']['half-width']); ?>)"></div>
                                                                 <?php elseif(!$isMinimalMenu && !is_child_theme()) : ?>

@@ -3,6 +3,22 @@
 @import 'variables';
 // Import other SCSS files here
 
+// Colour accents available to megamenu submenu columns, keyed by the class name
+// the ACF "Column Accent" field outputs. Used to colour-code the mobile menu.
+$submenu-accent-colours: (
+    'orange-yellow': $c_orange-yellow,
+    'teal-blue': $c_teal-blue,
+    'olive-green': $c_olive-green,
+    'dark-blue': $c_dark-blue,
+    'teal-green': $c_teal-green,
+    'purple': $c_purple,
+    'lime-green': $c_lime-green,
+    'dark-grey': $c_dark-grey,
+    'blue-grey': $c_blue-grey,
+    'light-blue': $c_light-blue,
+    'mid-grey': $c_mid-grey,
+);
+
 html {
     font-size: 62.5%; // Sets 1rem = 10px (based on browser default 16px)
 }
@@ -782,7 +798,10 @@ a.download-button {
                 > li.has-megamenu > .sub-menu.megamenu,
                 > li.has-minimal-menu > .sub-menu.minimal-menu {
                     position: static;
-                    display: block;
+                    // Hidden until the title is tapped (accordion). `!important` is
+                    // needed because the desktop hover/focus-within rules also set
+                    // `display`, and a tap leaves `:hover` set on touch devices.
+                    display: none !important;
                     width: 100% !important;
                     max-width: none;
                     left: auto !important;
@@ -792,6 +811,22 @@ a.download-button {
                     padding: 0 0 8px 14px;
                     grid-template-columns: 1fr;
                     gap: 12px;
+                }
+                > li.has-megamenu.is-open > .sub-menu.megamenu,
+                > li.has-minimal-menu.is-open > .sub-menu.minimal-menu {
+                    display: grid !important;
+                }
+                // Colour-code each submenu group with the accent set on its column,
+                // mirroring the bars shown in the megamenu.
+                .submenu-column {
+                    --submenu-accent: #{$c_blue-grey-light};
+                    @each $name, $colour in $submenu-accent-colours {
+                        &.#{$name} {
+                            --submenu-accent: #{$colour};
+                        }
+                    }
+                    border-top: 6px solid var(--submenu-accent);
+                    padding-top: 12px;
                 }
                 .submenu-column-image,
                 .submenu-column-accent-band {
@@ -803,6 +838,73 @@ a.download-button {
             }
         }
         &.menu-open {
+            // Full-screen white overlay.
+            position: fixed;
+            inset: 0;
+            height: auto;
+            overflow-y: auto;
+            background: #fff;
+            z-index: 2000;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-content: start;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px 40px 24px;
+            // Flatten the wrappers so the logo, contact button, quick links,
+            // social links, close button and menu become one grid.
+            .inner,
+            .site-nav,
+            .nav-top {
+                display: contents;
+            }
+            h1 {
+                grid-column: 1;
+                grid-row: 1;
+                justify-self: start;
+                align-self: center;
+                a {
+                    background-position: left center;
+                }
+            }
+            .nav-top .contact-button {
+                grid-column: 2;
+                grid-row: 1;
+                justify-self: end;
+            }
+            .nav-top .nav-menu-toggle {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
+            }
+            .nav-top .quick-links,
+            .nav-top .social-links {
+                display: flex;
+            }
+            .nav-top .quick-links {
+                grid-column: 1;
+                grid-row: 2;
+                justify-self: start;
+                flex-wrap: wrap;
+            }
+            .nav-top .social-links {
+                grid-column: 2 / 4;
+                grid-row: 2;
+                justify-self: end;
+                margin-left: 0;
+            }
+            .nav-bottom {
+                grid-column: 1 / 4;
+                grid-row: 3;
+                position: static;
+                display: block;
+                background: transparent;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0;
+                max-height: none;
+                overflow: visible;
+            }
             .nav-top .nav-menu-toggle {
                 .nav-menu-toggle-line {
                     opacity: 0;
@@ -815,9 +917,6 @@ a.download-button {
                     top: 7px;
                     transform: translateX(-50%) rotate(-45deg);
                 }
-            }
-            .nav-bottom {
-                display: block;
             }
         }
     }
@@ -858,6 +957,10 @@ a.download-button {
 }
 
 body.contact-modal-open {
+    overflow: hidden;
+}
+
+body.mobile-menu-open {
     overflow: hidden;
 }
 

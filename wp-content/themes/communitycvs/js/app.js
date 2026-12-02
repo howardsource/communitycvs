@@ -86,6 +86,13 @@ function positionMegamenu(menuItem) {
     submenu.style.width = `${Math.round(width)}px`;
 }
 
+// Width at which the header swaps to the mobile menu (matches the SCSS breakpoint).
+const MOBILE_MENU_BREAKPOINT = 1200;
+
+function isMobileMenu() {
+    return window.innerWidth <= MOBILE_MENU_BREAKPOINT;
+}
+
 function bindMegamenus() {
     const megamenuItems = document.querySelectorAll('.nav-bottom .main-menu > li.has-megamenu');
     if (!megamenuItems.length) return;
@@ -96,6 +103,9 @@ function bindMegamenus() {
         const submenu = item.querySelector(':scope > .sub-menu.megamenu');
 
         const open = () => {
+            // The mobile menu drives its own accordion, so ignore the hover/focus
+            // behaviour there.
+            if (isMobileMenu()) return;
             if (closeTimer) {
                 window.clearTimeout(closeTimer);
                 closeTimer = null;
@@ -105,6 +115,7 @@ function bindMegamenus() {
         };
 
         const close = () => {
+            if (isMobileMenu()) return;
             if (closeTimer) window.clearTimeout(closeTimer);
             closeTimer = window.setTimeout(() => {
                 item.classList.remove('is-open');
@@ -562,20 +573,61 @@ if (document.readyState === 'loading') {
 function initMobileMenuToggle() {
     const header = document.querySelector('.site-header');
     const button = document.querySelector('.js-nav-menu-toggle');
+    const mainMenu = document.querySelector('.nav-bottom .main-menu');
     if (!header || !button) return;
+
+    // Close every open accordion section in the mobile menu.
+    const closeAccordions = () => {
+        if (!mainMenu) return;
+        mainMenu.querySelectorAll('li.is-open').forEach((item) => {
+            item.classList.remove('is-open');
+            const link = item.querySelector(':scope > a');
+            if (link) link.setAttribute('aria-expanded', 'false');
+        });
+    };
 
     const closeMenu = () => {
         header.classList.remove('menu-open');
+        document.body.classList.remove('mobile-menu-open');
         button.setAttribute('aria-expanded', 'false');
+        closeAccordions();
     };
 
     button.addEventListener('click', () => {
         const isOpen = header.classList.toggle('menu-open');
+        document.body.classList.toggle('mobile-menu-open', isOpen);
         button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (!isOpen) closeAccordions();
     });
 
+    // Mobile accordion: tapping a title reveals its submenu and closes any other
+    // open section.
+    if (mainMenu) {
+        mainMenu.addEventListener('click', (event) => {
+            if (!isMobileMenu()) return;
+
+            const link = event.target.closest('a');
+            if (!link) return;
+
+            const item = link.closest('.main-menu > li');
+            // Only the top-level title toggles; links further down the submenu
+            // must keep working normally.
+            if (!item || link.parentElement !== item) return;
+            if (!item.classList.contains('has-submenu')) return;
+
+            event.preventDefault();
+
+            const willOpen = !item.classList.contains('is-open');
+            closeAccordions();
+            if (willOpen) {
+                item.classList.add('is-open');
+                link.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
+
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 1200) closeMenu();
+        if (window.innerWidth > MOBILE_MENU_BREAKPOINT) closeMenu();
     });
 }
 
