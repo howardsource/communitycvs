@@ -1246,6 +1246,7 @@ body.page .site-main {
 }
 .site-footer .footer-menu {
   grid-column: 2;
+  grid-row: 1;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1266,10 +1267,14 @@ body.page .site-main {
   font-size: 1.6rem;
   line-height: 2rem;
 }
+.site-footer .footer-contact {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+}
 .site-footer .footer-contact-button {
   flex: 0 0 auto;
-  grid-column: 1;
-  justify-self: start;
   display: inline-block;
   padding: 8px 24px;
   border-radius: 24px;
@@ -1278,6 +1283,25 @@ body.page .site-main {
   font-size: 1.6rem;
   line-height: 2rem;
   font-weight: 500;
+  text-decoration: none;
+}
+.site-footer .footer-telephones {
+  list-style: none;
+  margin: 23px 0 0 0;
+  padding: 0;
+}
+.site-footer .footer-telephones li {
+  margin: 0;
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 2.8rem;
+}
+.site-footer .footer-telephone-title {
+  font-weight: 400;
+}
+.site-footer .footer-telephone-number {
+  color: #fff;
+  font-weight: 700;
   text-decoration: none;
 }
 .site-footer .footer-bottom {
@@ -1362,13 +1386,15 @@ body.page .site-main {
   }
   .site-footer .footer-menu {
     grid-column: 1;
+    grid-row: auto;
     row-gap: 0.6rem;
   }
   .site-footer .footer-menu li {
     margin: 0 24px 0.6rem 0;
   }
-  .site-footer .footer-contact-button {
+  .site-footer .footer-contact {
     grid-column: 1;
+    grid-row: auto;
   }
   .site-footer .footer-bottom {
     grid-template-columns: 1fr;
@@ -1703,6 +1729,14 @@ body.page .site-main {
   border: 1px solid #5C737E;
   color: white;
 }
+#modules .columns iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border: 0;
+}
 #modules .news-content {
   padding: clamp(5rem, 8.33vw, 10rem) 0 clamp(4rem, 6vw, 7.2rem) 0;
   background-color: #F0F5F7;
@@ -2036,7 +2070,7 @@ body.page .site-main {
   background-color: #91BC3D;
 }
 #modules .news-lists .news-tile.community-asset-fund .category-band {
-  background-color: #5C737E;
+  background-color: #859DAA;
 }
 #modules .news-lists .news-tile.community-cvs-business-network .category-band {
   background-color: #91BC3D;
@@ -2564,6 +2598,11 @@ body.page .site-main {
   text-decoration: none;
   color: #29317B;
   font-weight: 600;
+}
+#modules .tiles.card-type-text .tile a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 #modules .tiles.card-type-text .tile:before {
   position: absolute;

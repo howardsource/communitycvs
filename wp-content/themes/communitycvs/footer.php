@@ -6,6 +6,20 @@
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
         </div>
         <nav class="footer-nav" aria-label="Footer">
+            <?php
+            // Same behaviour as the main menu Contact: use the options Contact
+            // Link when set, otherwise fall back to the modal.
+            $contactLink = get_field( 'contact_link', 'options' );
+            $contactLinkUrl = ! empty( $contactLink['url'] ) ? $contactLink['url'] : '';
+            $contactLinkTarget = ! empty( $contactLink['target'] ) ? $contactLink['target'] : '';
+            ?>
+            <div class="footer-contact">
+            <?php if ( $contactLinkUrl ) : ?>
+            <a
+                class="footer-contact-button"
+                href="<?php echo esc_url( $contactLinkUrl ); ?>"<?php echo $contactLinkTarget ? ' target="' . esc_attr( $contactLinkTarget ) . '" rel="noopener"' : ''; ?>
+            >Contact Us</a>
+            <?php else : ?>
             <a
                 class="footer-contact-button js-contact-modal-open"
                 href="#"
@@ -13,6 +27,22 @@
                 aria-haspopup="dialog"
                 aria-controls="contact-modal"
             >Contact Us</a>
+            <?php endif; ?>
+            <?php $footerTelephones = get_field( 'footer_telephones', 'options' ); ?>
+            <?php if ( $footerTelephones ) : ?>
+                <ul class="footer-telephones">
+                    <?php foreach ( $footerTelephones as $entry ) : ?>
+                        <?php if ( empty( $entry['number'] ) ) : ?>
+                            <?php continue; ?>
+                        <?php endif; ?>
+                        <?php $telHref = preg_replace( '/[^0-9+]/', '', (string) $entry['number'] ); ?>
+                        <li>
+                            <?php if ( ! empty( $entry['title'] ) ) : ?><span class="footer-telephone-title"><?php echo esc_html( $entry['title'] ); ?></span> <?php endif; ?><a class="footer-telephone-number" href="tel:<?php echo esc_attr( $telHref ); ?>"><?php echo esc_html( $entry['number'] ); ?></a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            </div>
             <ul class="footer-menu">
                 <?php $footerMenu = get_field( 'footer_menu', 'options' ); ?>
                 <?php if ( $footerMenu ) : ?>

@@ -1210,6 +1210,7 @@ body.page .site-main {
     }
     .footer-menu {
         grid-column: 2;
+        grid-row: 1;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -1234,10 +1235,16 @@ body.page .site-main {
             
         }
     }
+    // Contact button and the telephone numbers share one grid cell so the tall
+    // menu to the right cannot stretch the row and push the numbers down.
+    .footer-contact {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        align-self: start;
+    }
     .footer-contact-button {
         flex: 0 0 auto;
-        grid-column: 1;
-        justify-self: start;
         display: inline-block;
         padding: 8px 24px;
         border-radius: 24px;
@@ -1246,6 +1253,27 @@ body.page .site-main {
         font-size: 1.6rem;
         line-height: 2rem;
         font-weight: 500;
+        text-decoration: none;
+    }
+    // Telephone numbers listed under the Contact button. The title reads in the
+    // regular weight and the number is bold and tappable (tel: link).
+    .footer-telephones {
+        list-style: none;
+        margin: 23px 0 0 0;
+        padding: 0;
+        li {
+            margin: 0;
+            color: #fff;
+            font-size: 1.8rem;
+            line-height: 2.8rem;
+        }
+    }
+    .footer-telephone-title {
+        font-weight: 400;
+    }
+    .footer-telephone-number {
+        color: #fff;
+        font-weight: 700;
         text-decoration: none;
     }
     .footer-bottom {
@@ -1336,13 +1364,15 @@ body.page .site-main {
         }
         .footer-menu {
             grid-column: 1;
+            grid-row: auto;
             row-gap: 0.6rem;
             li {
                 margin: 0 24px 0.6rem 0;
             }
         }
-        .footer-contact-button {
+        .footer-contact {
             grid-column: 1;
+            grid-row: auto;
         }
         .footer-bottom {
             grid-template-columns: 1fr;
@@ -1691,6 +1721,18 @@ body.page .site-main {
                 }
             }
         }
+        // Embeds dropped into column content (videos, maps, etc.) should scale
+        // with the column instead of overflowing it. The width/height attributes
+        // in the embed markup are overridden, and the 16:9 ratio keeps the frame
+        // from collapsing to the default 150px height.
+        iframe {
+            display: block;
+            width: 100% !important;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border: 0;
+        }
     }
     .news-content {
         padding: clamp(5rem, 8.33vw, 10rem) 0 clamp(4rem, 6vw, 7.2rem) 0;
@@ -2023,7 +2065,7 @@ body.page .site-main {
             background-color: $c_lime-green;
         }
         .news-tile.community-asset-fund .category-band {
-            background-color: $c_dark-grey;
+            background-color: $c_blue-grey;
         }
         .news-tile.community-cvs-business-network .category-band {
             background-color: $c_lime-green;
@@ -2575,6 +2617,13 @@ body.page .site-main {
                     text-decoration: none;
                     color: $c_dark-blue;
                     font-weight: 600;
+                    // Stretch the title link over the whole card so the entire
+                    // tile is clickable, not just the title text.
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                    }
                 }
                 &:before {
                     position: absolute;
